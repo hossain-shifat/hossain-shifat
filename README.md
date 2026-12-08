@@ -13,7 +13,7 @@
 
 <a href="https://github.com/hossain-shifat"><img src="https://komarev.com/ghpvc/?username=hossain-shifat&label=Profile%20views&color=4b83f6&style=flat-square" alt="Profile views"/></a>
 <a href="https://github.com/hossain-shifat?tab=followers"><img src="https://img.shields.io/github/followers/hossain-shifat?label=Followers&style=flat-square&color=8b5cf6&logo=github" alt="Followers"/></a>
-<a href="https://github.com/hossain-shifat?tab=repositories"><img src="https://img.shields.io/github/stars/hossain-shifat?affiliations=OWNER&label=Total%20Stars&style=flat-square&color=22d3ee&logo=github" alt="Stars"/></a>
+<a href="https://github.com/hossain-shifat/video-player"><img src="https://img.shields.io/github/stars/hossain-shifat/video-player?label=Stars&style=flat-square&color=22d3ee&logo=github" alt="Stars"/></a>
 <img src="https://img.shields.io/badge/Status-Open%20to%20Collaborate-22c55e?style=flat-square" alt="Status"/>
 
 <br/><br/>
@@ -21,7 +21,6 @@
 <a href="#-about"><b>About</b></a> &nbsp;·&nbsp;
 <a href="#-featured-projects"><b>Projects</b></a> &nbsp;·&nbsp;
 <a href="#-tech-stack"><b>Stack</b></a> &nbsp;·&nbsp;
-<a href="#-roadmap"><b>Roadmap</b></a> &nbsp;·&nbsp;
 <a href="#-github-analytics"><b>Analytics</b></a> &nbsp;·&nbsp;
 <a href="#-contact"><b>Contact</b></a>
 
@@ -153,83 +152,49 @@ Add 2 to 4 more projects here, two per row. Copy a cell from above and change th
 
 <br/>
 
-<h2 align="center">🧭 Roadmap</h2>
-
-<p align="center">My learning path, from fundamentals to shipped full-stack apps.</p>
-
-```mermaid
-flowchart LR
-    A([HTML · CSS · JS]) --> B([React])
-    B --> C([Next.js])
-    C --> D([Auth & Protected Routes])
-    D --> E([Backend Integration])
-    E --> F([Deploy & Ship])
-    A -.-> P([Python Fundamentals])
-    P -.-> E
-
-    classDef done fill:#1f3a8a,stroke:#4b83f6,color:#fff;
-    classDef now fill:#6d28d9,stroke:#a78bfa,color:#fff;
-    classDef next fill:#0f172a,stroke:#475569,color:#cbd5e1;
-    class A,B done;
-    class C,D,P now;
-    class E,F next;
-```
-
-<div align="center">
-
-| Stage | Focus | Status |
-|:--|:--|:--|
-| **Foundations** | HTML, CSS, JavaScript, React | 🟦 Done |
-| **Core build** | Next.js, authentication, Python | 🟪 In progress |
-| **Ship** | Backend integration, deployment | ⬛ Up next |
-
-</div>
-
-<br/>
-
 <h2 align="center">📊 GitHub Analytics</h2>
 
 <table align="center" width="100%">
 <tr>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-readme-stats-xi-seven-23.vercel.app/api?username=hossain-shifat&count_private=true&show_icons=true&hide_border=true&rank_icon=github&card_width=480&bg_color=0c1224&title_color=4b83f6&text_color=c9d6f2&icon_color=22d3ee&ring_color=4b83f6" width="100%" alt="GitHub Stats"/>
+<img src="https://github-readme-stats-xi-seven-23.vercel.app/api?username=hossain-shifat&count_private=true&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" width="100%" alt="GitHub Stats"/>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-readme-streak-stats-mu-flame.vercel.app/?user=hossain-shifat&count_private=true&date_format=M%20j%5B%2C%20Y%5D&hide_border=true&background=0c1224&ring=4b83f6&fire=22d3ee&currStreakLabel=4b83f6&sideLabels=c9d6f2&currStreakNum=ffffff&sideNums=ffffff&dates=93a4c9&stroke=1c2748" width="100%" alt="GitHub Streak"/>
+<img src="https://github-readme-streak-stats-mu-flame.vercel.app/?user=hossain-shifat&count_private=true&theme=tokyonight&date_format=M%20j%5B%2C%20Y%5D&hide_border=true" width="100%" alt="GitHub Streak"/>
 
 </td>
 </tr>
 <tr>
 <td colspan="2" align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=hossain-shifat&theme=react-dark&area=true&hide_border=true&bg_color=0c1224&color=93a4c9&line=4b83f6&point=22d3ee&area_color=4b83f6&title=Contribution%20activity" width="100%" alt="Contribution Activity Graph"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=hossain-shifat&theme=react-dark&area=true&hide_border=true" width="100%" alt="Contribution Activity Graph"/>
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Repos Per Language"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Repos Per Language"/>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Most Commit Language"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Most Commit Language"/>
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="100%" alt="Productive Time"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="100%" alt="Productive Time"/>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="100%" alt="Profile Details"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="100%" alt="Profile Details"/>
 
 </td>
 </tr>
