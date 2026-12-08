@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Contribution graph, waiting for first workflow run">
+<defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b83f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<style>text{font-family:'Segoe UI',Inter,Arial,sans-serif}</style>
+<rect width="900" height="300" rx="12" fill="#0c1224"/>
+<text x="52" y="36" fill="#e6edf9" font-size="18" font-weight="700">Contribution activity</text>
+<line x1="52" y1="190" x2="872" y2="190" stroke="#4b83f6" stroke-width="2.5" stroke-dasharray="6 8"/>
+<text x="450.0" y="150" text-anchor="middle" fill="#8a9bc4" font-size="14">Updates after the first run of the "Contribution graph" workflow</text>
+<text x="450.0" y="226" text-anchor="middle" fill="#8a9bc4" font-size="12">Actions tab, Contribution graph, Run workflow</text>
+</svg>

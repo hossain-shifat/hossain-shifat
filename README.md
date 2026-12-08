@@ -163,38 +163,38 @@ Add 2 to 4 more projects here, two per row. Copy a cell from above and change th
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="https://github-readme-streak-stats-mu-flame.vercel.app/?user=hossain-shifat&count_private=true&theme=tokyonight&date_format=M%20j%5B%2C%20Y%5D&hide_border=true" width="100%" alt="GitHub Streak"/>
+<img src="https://streak-stats.demolab.com/?user=hossain-shifat&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" width="100%" alt="GitHub Streak"/>
 
 </td>
 </tr>
 <tr>
 <td colspan="2" align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=hossain-shifat&theme=react-dark&area=true&hide_border=true" width="100%" alt="Contribution Activity Graph"/>
+<img src="./assets/contribution-graph.svg" width="100%" alt="Contribution Activity Graph"/>
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Repos Per Language"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Repos Per Language"/>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="100%" alt="Most Commit Language"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Most Commit Language"/>
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="100%" alt="Productive Time"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="340" alt="Productive Time"/>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="100%" alt="Profile Details"/>
+<img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="340" alt="Profile Details"/>
 
 </td>
 </tr>
