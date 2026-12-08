@@ -1,117 +1,124 @@
 #!/usr/bin/env python3
-"""Build assets/contribution-graph.svg: weekly contributions of the last year as a line chart.
+"""Build assets/contribution-graph.svg: daily contributions for the last 31 days.
 
-Usage (GitHub Actions): GH_TOKEN=... GH_USER=hossain-shifat python scripts/contrib_graph.py
-Local test:             python scripts/contrib_graph.py --mock
-Placeholder file:       python scripts/contrib_graph.py --placeholder
+Real data, two ways:
+  1. With a token (GitHub Actions or local):  GH_TOKEN=... python scripts/contrib_graph.py
+  2. No token (local, public profile only):   python scripts/contrib_graph.py
+Other modes:  --mock (fake data, layout test)   --placeholder (empty chart)
+Set GH_USER to change the account (default: hossain-shifat).
 """
-import json, math, os, random, sys, urllib.request
+import html, json, math, os, re, sys, urllib.request
 from datetime import date, timedelta
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "contribution-graph.svg")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "contribution-graph.svg")
 BG, BLUE, CYAN, TEXT, MUTED, GRID = "#0c1224", "#4b83f6", "#22d3ee", "#e6edf9", "#8a9bc4", "#1c2748"
-W, H = 900, 300
-L, R, T, B = 52, 28, 78, 44
+W, H = 900, 340
+L, R, T, B = 64, 30, 76, 62
+DAYS = 31
 
-QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
-totalContributions weeks{firstDay contributionDays{date contributionCount}}}}}}"""
+QUERY = """query($login:String!,$from:DateTime!){user(login:$login){contributionsCollection(from:$from){
+contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
 
 
-def fetch(user, token):
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": user}}).encode(),
-        headers={"Authorization": "bearer " + token, "Content-Type": "application/json", "User-Agent": "contrib-graph"},
-    )
+def http(url, data=None, headers=None):
+    req = urllib.request.Request(url, data=data, headers=dict({"User-Agent": "contrib-graph"}, **(headers or {})))
     with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
+        return r.read().decode("utf-8", "replace")
+
+
+def fetch_graphql(user, token):
+    since = (date.today() - timedelta(days=DAYS + 2)).isoformat() + "T00:00:00Z"
+    body = json.dumps({"query": QUERY, "variables": {"login": user, "from": since}}).encode()
+    data = json.loads(http("https://api.github.com/graphql", body,
+                           {"Authorization": "bearer " + token, "Content-Type": "application/json"}))
     if "errors" in data:
         raise SystemExit("GraphQL error: %s" % data["errors"])
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    weeks = [(w["firstDay"], sum(d["contributionCount"] for d in w["contributionDays"])) for w in cal["weeks"]]
-    return weeks, cal["totalContributions"]
+    return {d["date"]: d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]}
+
+
+def fetch_html(user):
+    """Public contributions page, no token needed."""
+    start = (date.today() - timedelta(days=DAYS + 2)).isoformat()
+    page = http("https://github.com/users/%s/contributions?from=%s&to=%s" % (user, start, date.today().isoformat()))
+    out = {}
+    for m in re.finditer(r'<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*>', page):
+        tip = re.search(r'for="%s"[^>]*>\s*([^<]*?)\s*<' % re.escape(m.group(2)), page)
+        n = re.match(r"(\d+)\s+contribution", tip.group(1)) if tip else None
+        out[m.group(1)] = int(n.group(1)) if n else 0
+    if not out:
+        raise SystemExit("Could not read the contributions page. Set GH_TOKEN and run again.")
+    return out
 
 
 def mock():
-    random.seed(7)
-    start = date.today() - timedelta(weeks=52)
-    weeks = [((start + timedelta(weeks=i)).isoformat(), max(0, int(random.gauss(14, 9)))) for i in range(53)]
-    return weeks, sum(v for _, v in weeks)
+    import random
+    random.seed(11)
+    return {(date.today() - timedelta(days=i)).isoformat(): max(0, int(random.gauss(5, 4))) for i in range(DAYS + 2)}
 
 
 def nice_max(v):
-    """Round up to a multiple of 4 so the 4 grid steps are whole numbers."""
     v = max(v, 4)
     step = 4 * 10 ** max(0, int(math.log10(v)) - 1)
     return int(math.ceil(v / step) * step)
 
 
-def render(weeks, total, user):
-    vals = [v for _, v in weeks]
-    ymax = nice_max(max(vals) if vals else 5)
+def render(series, user, empty=False):
+    days = [date.today() - timedelta(days=DAYS - 1 - i) for i in range(DAYS)]
+    vals = [series.get(d.isoformat(), 0) for d in days]
+    ymax = nice_max(max(vals))
     pw, ph = W - L - R, H - T - B
-    xs = [L + pw * i / max(1, len(vals) - 1) for i in range(len(vals))]
+    xs = [L + pw * i / (DAYS - 1) for i in range(DAYS)]
     ys = [T + ph * (1 - v / ymax) for v in vals]
-    pts = " ".join("%.1f,%.1f" % p for p in zip(xs, ys))
+    line = " ".join("%.1f,%.1f" % p for p in zip(xs, ys))
     area = "M%.1f,%.1f L%s L%.1f,%.1f Z" % (xs[0], T + ph, " L".join("%.1f,%.1f" % p for p in zip(xs, ys)), xs[-1], T + ph)
-    grid = ""
+    g = ""
     for k in range(5):
         y = T + ph * k / 4
-        grid += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s"/>' % (L, y, W - R, y, GRID)
-        grid += '<text x="%d" y="%.1f" text-anchor="end" fill="%s" font-size="11">%d</text>' % (L - 10, y + 4, MUTED, round(ymax * (4 - k) / 4))
-    months, seen = "", set()
-    for i, (d, _) in enumerate(weeks):
-        dt = date.fromisoformat(d)
-        key = (dt.year, dt.month)
-        if key not in seen and i < len(weeks) - 2:
-            seen.add(key)
-            months += '<text x="%.1f" y="%d" text-anchor="middle" fill="%s" font-size="11">%s</text>' % (xs[i], H - 18, MUTED, dt.strftime("%b"))
-    mi = vals.index(max(vals)) if vals else 0
-    peak = (
-        '<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/><text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="11" font-weight="600">%d</text>'
-        % (xs[mi], ys[mi], TEXT, min(max(xs[mi], L + 12), W - R - 12), max(ys[mi] - 10, T - 6), TEXT, vals[mi])
-        if vals else ""
-    )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contributions per week over the last year for {user}">
-<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.38"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient>
-<linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>
+        g += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s"/>' % (L, y, W - R, y, GRID)
+        g += '<text x="%d" y="%.1f" text-anchor="end" fill="%s" font-size="11">%d</text>' % (L - 10, y + 4, MUTED, round(ymax * (4 - k) / 4))
+    for i, d in enumerate(days):
+        if i % 2 == 0 or i == DAYS - 1:
+            g += '<text x="%.1f" y="%d" text-anchor="middle" fill="%s" font-size="11">%d</text>' % (xs[i], T + ph + 20, MUTED, d.day)
+    dots = "".join('<circle cx="%.1f" cy="%.1f" r="3.5" fill="%s"/>' % (x, y, CYAN) for x, y in zip(xs, ys))
+    mi = vals.index(max(vals))
+    peak = ('<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/><text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="12" font-weight="700">%d</text>'
+            % (xs[mi], ys[mi], TEXT, xs[mi], max(ys[mi] - 11, T - 8), TEXT, vals[mi]))
+    total = sum(vals)
+    title = html.escape("%s's Contribution Graph" % user.replace("-", " ").title().replace(" ", "-"))
+    sub = "Last 31 days: %d contributions" % total
+    note = ""
+    if empty:
+        sub = "No data yet"
+        dots = peak = ""
+        note = ('<rect x="%d" y="%d" width="%d" height="64" rx="8" fill="%s" fill-opacity="0.92"/>'
+                '<text x="%.1f" y="%d" text-anchor="middle" fill="%s" font-size="14" font-weight="600">Graph data appears after the first run</text>'
+                '<text x="%.1f" y="%d" text-anchor="middle" fill="%s" font-size="12">Actions tab, Contribution graph, Run workflow  |  or: python scripts/contrib_graph.py</text>'
+                % (L + 120, T + 62, pw - 240, BG, L + pw / 2, T + 90, TEXT, L + pw / 2, T + 112, MUTED))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title}">
+<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.4"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient></defs>
 <style>text{{font-family:'Segoe UI',Inter,Arial,sans-serif}}</style>
 <rect width="{W}" height="{H}" rx="12" fill="{BG}"/>
-<text x="{L}" y="36" fill="{TEXT}" font-size="18" font-weight="700">Contribution activity</text>
-<text x="{L}" y="56" fill="{MUTED}" font-size="12">{total:,} contributions in the last year, per week</text>
-{grid}<path d="{area}" fill="url(#a)"/>
-<polyline points="{pts}" fill="none" stroke="url(#l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4.5" fill="{CYAN}"/>{peak}{months}
-</svg>
-'''
-
-
-def placeholder():
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contribution graph, waiting for first workflow run">
-<defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>
-<style>text{{font-family:'Segoe UI',Inter,Arial,sans-serif}}</style>
-<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>
-<text x="{L}" y="36" fill="{TEXT}" font-size="18" font-weight="700">Contribution activity</text>
-<line x1="{L}" y1="190" x2="{W-R}" y2="190" stroke="{BLUE}" stroke-width="2.5" stroke-dasharray="6 8"/>
-<text x="{W/2}" y="150" text-anchor="middle" fill="{MUTED}" font-size="14">Updates after the first run of the "Contribution graph" workflow</text>
-<text x="{W/2}" y="226" text-anchor="middle" fill="{MUTED}" font-size="12">Actions tab, Contribution graph, Run workflow</text>
+<text x="{W/2}" y="34" text-anchor="middle" fill="{TEXT}" font-size="18" font-weight="700">{title}</text>
+<text x="{W/2}" y="54" text-anchor="middle" fill="{MUTED}" font-size="12">{sub}</text>
+{g}<path d="{area}" fill="url(#a)"/>
+<polyline points="{line}" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-linejoin="round"/>
+{dots}{peak}{note}
+<text x="{L + pw/2}" y="{H - 10}" text-anchor="middle" fill="{MUTED}" font-size="12">Days</text>
+<text transform="translate(16 {T + ph/2}) rotate(-90)" text-anchor="middle" fill="{MUTED}" font-size="12">Contributions</text>
 </svg>
 '''
 
 
 def main():
     user = os.environ.get("GH_USER", "hossain-shifat")
+    token = os.environ.get("GH_TOKEN")
     if "--placeholder" in sys.argv:
-        svg = placeholder()
+        svg = render({}, user, empty=True)
+    elif "--mock" in sys.argv:
+        svg = render(mock(), user)
     else:
-        if "--mock" in sys.argv:
-            weeks, total = mock()
-        else:
-            token = os.environ.get("GH_TOKEN")
-            if not token:
-                raise SystemExit("GH_TOKEN is not set")
-            weeks, total = fetch(user, token)
-        svg = render(weeks, total, user)
+        svg = render(fetch_graphql(user, token) if token else fetch_html(user), user)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(svg)
