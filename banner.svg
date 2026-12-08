@@ -1,0 +1,70 @@
+<svg width="1280" height="340" viewBox="0 0 1280 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Hossain Shifat - Full-Stack Web Developer</title>
+  <desc id="d">Profile banner with name, role, tech chips and an isometric three-layer stack illustration</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#060912"/><stop offset="1" stop-color="#0b1330"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b83f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="pTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/><stop offset="1" stop-color="#4b83f6" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="pMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b83f6" stop-opacity="0.55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="pBot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.5"/><stop offset="1" stop-color="#4b83f6" stop-opacity="0.2"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4b83f6" stop-opacity="0.3"/><stop offset="1" stop-color="#4b83f6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.16"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="dm"><rect width="1280" height="340" fill="url(#fade)"/></mask>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif; }
+    .mono { font-family: 'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace; }
+    .fl1 { animation: fl 7s ease-in-out infinite; } .fl2 { animation: fl 9s ease-in-out infinite reverse; } .fl3 { animation: fl 11s ease-in-out infinite; }
+    @keyframes fl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .dash { stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; } @keyframes dash { to { stroke-dashoffset: -20; } }
+    .in { animation: in .9s ease-out both; } @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .a1 { animation-delay: .05s; } .a2 { animation-delay: .2s; } .a3 { animation-delay: .35s; } .a4 { animation-delay: .5s; }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; } @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  </style>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#dots)" mask="url(#dm)"/>
+  <ellipse cx="1000" cy="180" rx="380" ry="230" fill="url(#glow)"/>
+  <ellipse cx="160" cy="330" rx="340" ry="150" fill="url(#glow2)"/>
+
+  <!-- TEXT -->
+  <g class="sans">
+    <text class="in a1 mono" x="72" y="86" fill="#22d3ee" font-size="14" font-weight="600" letter-spacing="3">FULL-STACK WEB DEVELOPER</text>
+    <text class="in a2" x="70" y="166" fill="#ffffff" font-size="74" font-weight="800" letter-spacing="-2">Hossain Shifat</text>
+    <g class="in a3">
+      <text x="72" y="208" fill="#a9b8da" font-size="21">I build modern web applications end to end,</text>
+      <text x="72" y="236" fill="#a9b8da" font-size="21">from interface to authentication to deployment.</text>
+    </g>
+    <g class="in a4 mono" font-size="13" font-weight="600" text-anchor="middle">
+      <rect x="72" y="266" width="76" height="30" rx="15" fill="#61dafb" fill-opacity="0.12"/><text x="110" y="286" fill="#61dafb">React</text>
+      <rect x="158" y="266" width="86" height="30" rx="15" fill="#ffffff" fill-opacity="0.1"/><text x="201" y="286" fill="#ffffff">Next.js</text>
+      <rect x="254" y="266" width="102" height="30" rx="15" fill="#38bdf8" fill-opacity="0.12"/><text x="305" y="286" fill="#38bdf8">Tailwind</text>
+      <rect x="366" y="266" width="86" height="30" rx="15" fill="#fbbf24" fill-opacity="0.12"/><text x="409" y="286" fill="#fbbf24">Python</text>
+      <rect x="462" y="266" width="86" height="30" rx="15" fill="#86efac" fill-opacity="0.12"/><text x="505" y="286" fill="#86efac">Node.js</text>
+    </g>
+  </g>
+
+  <!-- ISOMETRIC STACK -->
+  <g>
+    <line class="dash" x1="1000" y1="92" x2="1000" y2="262" stroke="#8fb2ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <g class="fl3"><polygon points="1000,196 1130,261 1000,326 870,261" fill="url(#pBot)"/><polygon points="870,261 1000,326 1000,336 870,271" fill="#8b5cf6" fill-opacity="0.25"/><polygon points="1130,261 1000,326 1000,336 1130,271" fill="#4b83f6" fill-opacity="0.18"/></g>
+    <g class="fl2"><polygon points="1000,146 1130,211 1000,276 870,211" fill="url(#pMid)"/><polygon points="870,211 1000,276 1000,286 870,221" fill="#4b83f6" fill-opacity="0.3"/><polygon points="1130,211 1000,276 1000,286 1130,221" fill="#8b5cf6" fill-opacity="0.2"/></g>
+    <g class="fl1">
+      <polygon points="1000,96 1130,161 1000,226 870,161" fill="url(#pTop)"/><polygon points="870,161 1000,226 1000,236 870,171" fill="#22d3ee" fill-opacity="0.3"/><polygon points="1130,161 1000,226 1000,236 1130,171" fill="#4b83f6" fill-opacity="0.22"/>
+      <polyline points="936,172 964,158 986,168 1010,146 1034,156 1062,138" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1062" cy="138" r="4.5" fill="#22d3ee"/>
+    </g>
+    <!-- labels -->
+    <g class="mono" font-size="12.5" font-weight="600">
+      <line x1="1136" y1="148" x2="1168" y2="148" stroke="#22d3ee" stroke-opacity="0.7"/><circle cx="1136" cy="148" r="3" fill="#22d3ee"/>
+      <text x="1176" y="152" fill="#bfeeff">UI</text>
+      <line x1="1136" y1="198" x2="1168" y2="198" stroke="#4b83f6" stroke-opacity="0.8"/><circle cx="1136" cy="198" r="3" fill="#4b83f6"/>
+      <text x="1176" y="202" fill="#cfe0ff">API</text>
+      <line x1="1136" y1="248" x2="1168" y2="248" stroke="#8b5cf6" stroke-opacity="0.8"/><circle cx="1136" cy="248" r="3" fill="#8b5cf6"/>
+      <text x="1176" y="252" fill="#e2d6ff">Auth</text>
+    </g>
+  </g>
+  <circle class="pulse" cx="1000" cy="92" r="4" fill="#22d3ee"/>
+</svg>
