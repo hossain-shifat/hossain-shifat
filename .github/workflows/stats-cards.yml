@@ -26,6 +26,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: hossain-shifat
           UTC_OFFSET: "6"
+          RECENT_DAYS: "30"
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

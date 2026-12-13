@@ -97,7 +97,7 @@ const shifat = {
 </p>
 
 <p align="center">
-<img src="./assets/contribution-graph.svg" width="840" alt="Contribution Activity Graph"/>
+<a href="https://raw.githubusercontent.com/hossain-shifat/hossain-shifat/main/assets/contribution-graph.svg"><img src="./assets/contribution-graph.svg" width="840" alt="Contribution Activity Graph"/></a>
 </p>
 
 <p align="center">
@@ -111,7 +111,7 @@ const shifat = {
 </p>
 
 <p align="center">
-<img src="./assets/lang-mix.svg" width="840" alt="Commits per language by month"/>
+<a href="https://raw.githubusercontent.com/hossain-shifat/hossain-shifat/main/assets/lang-mix.svg"><img src="./assets/lang-mix.svg" width="840" alt="Commits per language by month"/></a>
 </p>
 
 <p align="center">
@@ -123,15 +123,10 @@ const shifat = {
 
 <h2 align="center">🏆 Achievements</h2>
 
+<!-- 4 trophies per image, 418px wide: one line of 8 on desktop, two rows on tablet and phone. Tiers and progress bars come from your real stats. -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=Stars,Commits,Followers,Issues&theme=tokyonight">
-    <img alt="GitHub Trophies, set 1" width="396" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=Stars,Commits,Followers,Issues"/>
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=PullRequest,Repositories,Reviews,Experience&theme=tokyonight">
-    <img alt="GitHub Trophies, set 2" width="396" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=PullRequest,Repositories,Reviews,Experience"/>
-  </picture>
+  <img src="./assets/cards/trophies-1.svg" width="418" alt="Achievements: stars, commits, followers, issues"/>
+  <img src="./assets/cards/trophies-2.svg" width="418" alt="Achievements: pull requests, repos, reviews, experience"/>
 </p>
 
 <br/>

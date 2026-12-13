@@ -18,6 +18,7 @@ LABELS = {"total": "Contributions", "commits": "Commits", "prs": "Pull requests"
 W, H = 900, 380
 L, R, T, B = 64, 30, 96, 62
 DAYS = 31
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 QUERY = """query($login:String!,$from:DateTime!){user(login:$login){contributionsCollection(from:$from){
 contributionCalendar{weeks{contributionDays{date contributionCount}}}
@@ -115,6 +116,9 @@ def render(series, user, empty=False):
         lines += '<polyline points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round" stroke-linecap="round"/>' % (pts, COLORS[k], "2.8" if k == "total" else "2")
         if k in ("total", "commits"):
             lines += "".join('<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>' % (x, yf(y), COLORS[k]) for x, y in zip(xs, v))
+    tips = "".join('<circle cx="%.1f" cy="%.1f" r="7" fill="transparent"><title>%s, %s %d: %d %s</title></circle>' % (
+        x, yf(v), LABELS[k], MONTHS[dd.month - 1], dd.day, v, LABELS[k].lower())
+        for k in keys for x, v, dd in zip(xs, data[k], days))
     mi = t.index(max(t))
     peak = ('<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/><text x="%.1f" y="%.1f" text-anchor="middle" fill="%s" font-size="12" font-weight="700">%d</text>'
             % (xs[mi], yf(t[mi]), TEXT, xs[mi], max(yf(t[mi]) - 11, T - 8), TEXT, t[mi]))
@@ -136,10 +140,10 @@ def render(series, user, empty=False):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title}">
 <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{COLORS['total']}" stop-opacity="0.35"/><stop offset="1" stop-color="{COLORS['total']}" stop-opacity="0"/></linearGradient></defs>
 <style>text{{font-family:'Segoe UI',Inter,Arial,sans-serif}}</style>
-<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>
+<rect width="{W}" height="{H}" rx="12" fill="#111b3a" fill-opacity="0.55"/>
 <text x="{W/2}" y="34" text-anchor="middle" fill="{TEXT}" font-size="18" font-weight="700">{title}</text>
 <text x="{W/2}" y="54" text-anchor="middle" fill="{MUTED}" font-size="12">{sub}</text>
-{legend}{g}{lines}{peak}{note}
+{legend}{g}{lines}{peak}{tips}{note}
 <text x="{L + pw/2}" y="{H - 10}" text-anchor="middle" fill="{MUTED}" font-size="12">Days</text>
 <text transform="translate(16 {T + ph/2}) rotate(-90)" text-anchor="middle" fill="{MUTED}" font-size="12">Count</text>
 </svg>
