@@ -111,11 +111,14 @@ const shifat = {
 <h2 align="center">🏆 Achievements</h2>
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6&theme=tokyonight">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6">
-  <img alt="GitHub Trophies" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6"/>
-</picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=Stars,Commits,Followers,Issues&theme=tokyonight">
+    <img alt="GitHub Trophies, set 1" width="396" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=Stars,Commits,Followers,Issues"/>
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=PullRequest,Repositories,Reviews,Experience&theme=tokyonight">
+    <img alt="GitHub Trophies, set 2" width="396" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=1&column=4&margin-w=4&title=PullRequest,Repositories,Reviews,Experience"/>
+  </picture>
 </p>
 
 <br/>
