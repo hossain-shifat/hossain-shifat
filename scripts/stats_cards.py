@@ -15,6 +15,7 @@ Output (relative to the repo root):
 Usage:
   GH_TOKEN=... python scripts/stats_cards.py     real data (GitHub Actions or local)
   python scripts/stats_cards.py --mock           sample data, labelled "Sample data"
+  python scripts/stats_cards.py --placeholder   empty state, no numbers (what the repo ships before the first run)
 Environment: GH_USER (default hossain-shifat), UTC_OFFSET hours (default 6).
 All numbers cover the last 12 months, except code size and repo counts.
 """
@@ -48,7 +49,7 @@ def gql(query, variables, token):
         headers={"Authorization": "bearer " + token, "Content-Type": "application/json", "User-Agent": "stats-cards"})
     with urllib.request.urlopen(req, timeout=60) as r:
         data = json.loads(r.read().decode())
-    if data.get("errors") and not data.get("data"):
+    if data.get("errors"):
         raise SystemExit("GraphQL error: %s" % data["errors"])
     return data["data"]
 
@@ -149,6 +150,14 @@ history(first:100,author:{id:$uid}){nodes{committedDate}}}}}}}}""", {"ids": ids,
     }
 
 
+def placeholder():
+    """Empty state shipped in the repo until the first real run. No invented numbers."""
+    return {"sample": False, "waiting": True, "login": os.environ.get("GH_USER", "hossain-shifat"), "name": "Hossain Shifat", "bio": "",
+            "location": "", "joined": None, "followers": 0, "following": 0, "repos": 0, "stars": 0, "prs": 0, "reviews": 0,
+            "issues": 0, "contributed": 0, "total_contrib": 0, "days": {}, "weekday": [0] * 7, "hours": [0] * 12,
+            "per_lang": {}, "colors": {}, "size": {}, "repo_count": {}, "month_labels": [(date.today().month + i) % 12 + 1 for i in range(12)]}
+
+
 def mock():
     per = {"JavaScript": [12, 18, 22, 26, 30, 28, 32, 34, 36, 30, 26, 18], "HTML": [6, 8, 10, 12, 14, 12, 10, 12, 14, 8, 6, 6],
            "TypeScript": [0, 0, 2, 4, 6, 8, 10, 14, 16, 16, 12, 8], "CSS": [2, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 2],
@@ -175,8 +184,11 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+WAITING = False   # placeholder mode: no numbers are shown
+
+
 def num(n):
-    return "{:,}".format(int(n))
+    return "\u2013" if WAITING else "{:,}".format(int(n))
 
 
 def text(x, y, s, size=12, fill=TEXT, weight=400, anchor="start", mono=False, ls=None):
@@ -202,6 +214,8 @@ def card(eyebrow, title, pill, body, glow=None, defs=""):
 
 
 def sample_pill(d, normal):
+    if d.get("waiting"):
+        return "Waiting for data"
     return "Sample data" if d["sample"] else normal
 
 
@@ -227,7 +241,7 @@ def overview(d):
     mname = MONTHS[(d["month_labels"][peak] - 1) % 12]
     spark = spark.replace("</g>", "".join('<circle cx="%.1f" cy="%.1f" r="7" fill="transparent"><title>%s: %d commits</title></circle>' % (
         x, y, MONTHS[(d["month_labels"][i] - 1) % 12], m[i]) for i, (x, y) in enumerate(pts)) + "</g>")
-    body = text(20, 114, num(total), 44, TEXT, 800) + text(20, 136, "commits, peak in %s" % mname, 11.5, SOFT) + spark
+    body = text(20, 114, num(total), 44, TEXT, 800) + text(20, 136, ("commits, last 12 months" if WAITING else "commits, peak in %s" % mname), 11.5, SOFT) + spark
     stats = [(PURPLE, "Pull requests", d["prs"]), (AMBER, "Stars", d["stars"]), (MUTED, "Issues", d["issues"]), (BLUE, "Contributed", d["contributed"])]
     for i, (c, l, v) in enumerate(stats):
         x = 20 + i * 87.5
@@ -280,7 +294,7 @@ def streak(d):
              '<circle cx="56" cy="56" r="46" fill="none" stroke="%s" stroke-width="8" stroke-linecap="round" stroke-dasharray="%.1f %.1f" transform="rotate(-90 56 56)"/></g>'
              '<g transform="translate(187,82) scale(0.667)"><path d="M12 2c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-1.8.7-3 1.8-4.2.3 1.4 1 2.2 1.9 2.6C10.2 8 10.6 5 12 2z" fill="%s"/></g>'
              ) % (GRID, BLUE, C * frac, C, CYAN)
-    body += text(195, 128, str(cur), 28, TEXT, 700, "middle") + text(195, 144, "day streak", 10.5, SOFT, 500, "middle")
+    body += text(195, 128, "\u2013" if WAITING else str(cur), 28, TEXT, 700, "middle") + text(195, 144, "day streak", 10.5, SOFT, 500, "middle")
     body += text(20, 198, "Streak counts days with at least one contribution.", 11, SOFT)
     return card("CONTRIBUTION STREAK", "Showing up daily", sample_pill(d, "Last %d days" % RECENT), body, (195, 190, CYAN))
 
@@ -367,7 +381,7 @@ def profile(d):
     cw = len(chip) * 5.7 + 28
     body += '<rect x="%.1f" y="16" width="%.1f" height="22" rx="11" fill="#22c55e" fill-opacity="0.12"/><circle cx="%.1f" cy="27" r="3" fill="#22c55e"/>' % (370 - cw, cw, 370 - cw + 13)
     body += text(370 - cw + 21, 30.5, chip, 10.5, "#86efac", 500)
-    meta = [m for m in (d["location"], "Joined %d" % d["joined"], "UTC%+g" % UTC_OFFSET) if m]
+    meta = [m for m in (d["location"], "Joined %d" % d["joined"] if d["joined"] else "", "UTC%+g" % UTC_OFFSET) if m]
     x = 20
     for m in meta:
         body += '<circle cx="%.1f" cy="121" r="2.5" fill="%s"/>' % (x + 3, MUTED) + text(x + 12, 125, m, 11.5, SOFT)
@@ -450,7 +464,7 @@ def lang_mix(d):
         s.append("".join('<circle cx="%.1f" cy="%.1f" r="9" fill="transparent"><title>%s, %s: %d commits</title></circle>' % (
             x0 + i * dx, Y(a), esc(n), MONTHS[(d["month_labels"][i] - 1) % 12], a) for i, a in enumerate(v)))
     head = text(34, 40, "LANGUAGE MIX", 11, CYAN, 600, mono=True, ls="1.8") + text(34, 62, "Commits per language, by month", 18, TEXT, 700)
-    head += text(826, 40, "SAMPLE DATA" if d["sample"] else "LAST 12 MONTHS", 11, MUTED, 400, "end", mono=True)
+    head += text(826, 40, "WAITING FOR DATA" if d.get("waiting") else ("SAMPLE DATA" if d["sample"] else "LAST 12 MONTHS"), 11, MUTED, 400, "end", mono=True)
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-label="Commits per language by month">'
             '<defs><clipPath id="r"><rect width="860" height="340" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="860" height="340" fill="%s" fill-opacity="%s"/>%s%s</g></svg>') % (FILL, FILL_OP, head, "".join(s))
 
@@ -476,7 +490,7 @@ def trophy_tile(x, name, unit, value, steps):
 
 
 def trophies(d, first):
-    years = max(date.today().year - d["joined"], 0)
+    years = max(date.today().year - d["joined"], 0) if d["joined"] else 0
     a = [("Stars", "stars", d["stars"], (1, 10, 50, 100)), ("Commits", "commits", sum(sum(v) for v in d["per_lang"].values()), (100, 500, 1000, 2500)),
          ("Followers", "followers", d["followers"], (5, 25, 100, 500)), ("Issues", "issues", d["issues"], (1, 10, 50, 100))]
     b = [("Pull requests", "opened", d["prs"], (5, 25, 100, 250)), ("Repos", "repos", d["repos"], (5, 15, 30, 60)),
@@ -491,7 +505,11 @@ FILES = {"assets/cards/trophies-1.svg": lambda d: trophies(d, True), "assets/car
 
 
 def main():
-    if "--mock" in sys.argv:
+    global WAITING
+    if "--placeholder" in sys.argv:
+        d = placeholder()
+        WAITING = True
+    elif "--mock" in sys.argv:
         d = mock()
     else:
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
