@@ -6,7 +6,7 @@
 <br/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=22D3EE&center=true&vCenter=true&width=640&lines=Building+full-stack+apps+with+Next.js+%26+React;Learning+auth%2C+backend+%26+clean+architecture;Turning+ideas+into+shipped+projects" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&pause=1200&color=22D3EE&center=true&vCenter=true&width=460&lines=Building+full-stack+apps+with+Next.js+%26+React;Learning+auth%2C+backend+%26+clean+architecture;Turning+ideas+into+shipped+projects" alt="Typing SVG"/>
 </a>
 
 <br/>
@@ -38,86 +38,32 @@ and I keep pushing myself with new projects, tools and technologies.
 
 ```ts
 const shifat = {
-  role:     "Aspiring Full-Stack Web Developer",
-  building: ["full-stack web apps", "modern UI systems"],
-  learning: ["Next.js", "React", "Tailwind CSS", "Auth & protected routes", "Python"],
-  tools:    ["Git", "GitHub", "VS Code", "Notion"],
-  offline:  ["mobile photography", "productivity workflows", "tech docs"],
-  openTo:   "collaboration and learning in public",
+  role: "Aspiring Full-Stack Web Developer",
+  building: ["full-stack web apps", "modern UI"],
+  learning: [
+    "Next.js", "React", "Tailwind CSS",
+    "Auth & protected routes", "Python",
+  ],
+  tools: ["Git", "GitHub", "VS Code", "Notion"],
+  offline: ["mobile photography", "tech docs"],
+  openTo: "collaboration and learning in public",
 };
 ```
 
-<table align="center" width="100%">
-<tr>
-<td width="50%" valign="top">
-
-#### 🔭 Currently
-- Building **full-stack web apps** with modern frameworks
-- Exploring **real-world development workflows**
-- Practicing through **personal projects** and structured roadmaps
-
-</td>
-<td width="50%" valign="top">
-
-#### 🌱 Learning
-- **Next.js** and **React** with modern UI systems
-- **Tailwind CSS** for fast, consistent styling
-- **Authentication**, protected routes and secure backend integration
-- Strengthening **Python** fundamentals
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 💬 Ask me about
-- Web development
-- Tech tools and productivity systems
-- Mobile photography
-
-</td>
-<td width="50%" valign="top">
-
-#### ⚡ Fun fact
-I organize my entire learning journey and goals in **Notion**, and I love capturing the world through **mobile photography**.
-
-</td>
-</tr>
-</table>
+- 🔭 **Currently:** building full-stack web apps with modern frameworks and exploring real-world development workflows
+- 🌱 **Learning:** Next.js and React, Tailwind CSS, authentication, protected routes, secure backend integration, and Python fundamentals
+- 💬 **Ask me about:** web development, tech tools and productivity systems, mobile photography
+- ⚡ **Fun fact:** I organize my entire learning journey and goals in **Notion**
 
 <br/>
 
 <h2 align="center">🚀 Featured Projects</h2>
 
-<table align="center" width="100%">
-<tr>
-<td width="50%" valign="top" align="center">
-
-<a href="https://github.com/hossain-shifat/video-player"><img src="https://github-readme-stats-xi-seven-23.vercel.app/api/pin/?username=hossain-shifat&repo=video-player&bg_color=0c1224&title_color=4b83f6&text_color=c9d6f2&icon_color=22d3ee&hide_border=true&show_owner=false" width="100%" alt="Video Player"/></a>
-
-Self-hosted media player with a folder-first architecture, streaming, subtitles and resume support.
-
-<code>Node.js</code> · <code>Web</code> · <code>Android</code>
-
-</td>
-<td width="50%" valign="top" align="center">
-
-<a href="https://github.com/hossain-shifat/Mockup-Studio"><img src="https://github-readme-stats-xi-seven-23.vercel.app/api/pin/?username=hossain-shifat&repo=Mockup-Studio&bg_color=0c1224&title_color=4b83f6&text_color=c9d6f2&icon_color=22d3ee&hide_border=true&show_owner=false" width="100%" alt="Mockup Studio"/></a>
-
-Captures any site, including pages behind a login, and generates device mockups as PNG, JPG or ZIP.
-
-<code>React</code> · <code>Vite</code> · <code>Express</code> · <code>Playwright</code>
-
-</td>
-</tr>
-<!--
-Add 2 to 4 more projects here, two per row. Copy a cell from above and change the repo name.
-<tr>
-<td width="50%" valign="top" align="center"> ... </td>
-<td width="50%" valign="top" align="center"> ... </td>
-</tr>
--->
-</table>
+<p align="center">
+  <a href="https://github.com/hossain-shifat/video-player"><img src="https://github-readme-stats-xi-seven-23.vercel.app/api/pin/?username=hossain-shifat&repo=video-player&bg_color=0c1224&title_color=4b83f6&text_color=c9d6f2&icon_color=22d3ee&hide_border=true&show_owner=false" width="390" alt="Video Player"/></a>
+  <a href="https://github.com/hossain-shifat/Mockup-Studio"><img src="https://github-readme-stats-xi-seven-23.vercel.app/api/pin/?username=hossain-shifat&repo=Mockup-Studio&bg_color=0c1224&title_color=4b83f6&text_color=c9d6f2&icon_color=22d3ee&hide_border=true&show_owner=false" width="390" alt="Mockup Studio"/></a>
+  <!-- Add more projects here: copy a line above and change the repo name. Cards wrap two per row on wide screens and one per row on phones. -->
+</p>
 
 <p align="center"><sub>More on <a href="https://github.com/hossain-shifat?tab=repositories">my repositories</a></sub></p>
 
@@ -125,108 +71,64 @@ Add 2 to 4 more projects here, two per row. Copy a cell from above and change th
 
 <h2 align="center">🛠 Tech Stack</h2>
 
-<table align="center" width="100%">
-<tr>
-<th width="34%" align="center">Frontend</th>
-<th width="33%" align="center">Backend &amp; Languages</th>
-<th width="33%" align="center">Tools &amp; Workflow</th>
-</tr>
-<tr>
-<td align="center" valign="middle">
-<br/>
-<img src="https://skillicons.dev/icons?i=html,css,js,react,nextjs,tailwind&perline=3" alt="Frontend stack"/>
-<br/><br/>
-</td>
-<td align="center" valign="middle">
-<br/>
-<img src="https://skillicons.dev/icons?i=python,nodejs&perline=3" alt="Backend stack"/>
-<br/><br/>
-</td>
-<td align="center" valign="middle">
-<br/>
-<img src="https://skillicons.dev/icons?i=git,github,vscode,notion&perline=4" alt="Tools"/>
-<br/><br/>
-</td>
-</tr>
-</table>
+<p align="center">
+<b>Frontend</b><br/>
+<img src="https://skillicons.dev/icons?i=html,css,js,react,nextjs,tailwind&perline=6" alt="Frontend stack"/>
+</p>
+
+<p align="center">
+<b>Backend &amp; Languages</b><br/>
+<img src="https://skillicons.dev/icons?i=python,nodejs&perline=6" alt="Backend stack"/>
+</p>
+
+<p align="center">
+<b>Tools &amp; Workflow</b><br/>
+<img src="https://skillicons.dev/icons?i=git,github,vscode,notion&perline=6" alt="Tools"/>
+</p>
 
 <br/>
 
 <h2 align="center">📊 GitHub Analytics</h2>
 
-<table align="center" width="100%">
-<tr>
-<td width="50%" align="center" valign="middle">
+<p align="center">
+  <img src="https://github-readme-stats-xi-seven-23.vercel.app/api?username=hossain-shifat&count_private=true&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" width="390" alt="GitHub Stats"/>
+  <img src="https://streak-stats.demolab.com/?user=hossain-shifat&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" width="390" alt="GitHub Streak"/>
+</p>
 
-<img src="https://github-readme-stats-xi-seven-23.vercel.app/api?username=hossain-shifat&count_private=true&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" width="100%" alt="GitHub Stats"/>
-
-</td>
-<td width="50%" align="center" valign="middle">
-
-<img src="https://streak-stats.demolab.com/?user=hossain-shifat&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" width="100%" alt="GitHub Streak"/>
-
-</td>
-</tr>
-<tr>
-<td colspan="2" align="center">
-
+<p align="center">
 <img src="./assets/contribution-graph.svg" width="100%" alt="Contribution Activity Graph"/>
+</p>
 
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="middle">
-
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Repos Per Language"/>
-
-</td>
-<td width="50%" align="center" valign="middle">
-
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Most Commit Language"/>
-
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="middle">
-
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="340" alt="Productive Time"/>
-
-</td>
-<td width="50%" align="center" valign="middle">
-
-<img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="340" alt="Profile Details"/>
-
-</td>
-</tr>
-</table>
+<p align="center">
+  <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Repos Per Language"/>
+  <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Most Commit Language"/>
+  <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="340" alt="Productive Time"/>
+  <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="340" alt="Profile Details"/>
+</p>
 
 <br/>
 
 <h2 align="center">🏆 Achievements</h2>
 
-<div align="center">
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&column=7&margin-w=6&theme=tokyonight">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&column=7&margin-w=6">
-  <img alt="GitHub Trophies" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&column=7&margin-w=6"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6&theme=tokyonight">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6">
+  <img alt="GitHub Trophies" src="https://github-profile-trophy-ruddy.vercel.app/?username=hossain-shifat&no-bg=true&no-frame=true&row=2&column=4&margin-w=6"/>
 </picture>
-</div>
+</p>
 
 <br/>
 
 <h2 align="center">📫 Contact</h2>
 
-<div align="center">
-
+<p align="center">
 <a href="mailto:hossainshifat222@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <a href="https://linkedin.com/in/hossainshifat"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://x.com/hossainshifat0"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
 <a href="https://github.com/hossain-shifat"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</p>
 
-<br/><br/>
-
-**💻 Let's build something amazing, one line at a time 🚀**
+<p align="center"><b>💻 Let's build something amazing, one line at a time 🚀</b></p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0c1224,55:1c3b8f,100:22d3ee&height=110&section=footer" width="100%" alt="Footer wave"/>
-
-</div>
