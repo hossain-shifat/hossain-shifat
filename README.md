@@ -90,33 +90,33 @@ const shifat = {
 
 <h2 align="center">📊 GitHub Analytics</h2>
 
-<!-- Cards are 330px wide: one per line on phones, two per line on tablets and desktop. Graphs are always full width. -->
+<!-- Two cards (418px each) match one graph (840px). Narrower screens shrink graphs to fit and stack cards one per line. -->
 <p align="center">
-  <img src="./assets/cards/overview.svg" width="330" alt="GitHub overview"/>
-  <img src="./assets/cards/streak.svg" width="330" alt="Contribution streak"/>
+  <img src="./assets/cards/overview.svg" width="418" alt="GitHub overview"/>
+  <img src="./assets/cards/streak.svg" width="418" alt="Contribution streak"/>
 </p>
 
 <p align="center">
-<img src="./assets/contribution-graph.svg" width="100%" alt="Contribution Activity Graph"/>
+<img src="./assets/contribution-graph.svg" width="840" alt="Contribution Activity Graph"/>
 </p>
 
 <p align="center">
-  <img src="./assets/cards/languages.svg" width="330" alt="Top languages by code size"/>
-  <img src="./assets/cards/time.svg" width="330" alt="Productive time"/>
+  <img src="./assets/cards/languages.svg" width="418" alt="Top languages by code size"/>
+  <img src="./assets/cards/time.svg" width="418" alt="Productive time"/>
 </p>
 
 <p align="center">
-  <img src="./assets/cards/weekday.svg" width="330" alt="Active days"/>
-  <img src="./assets/cards/profile.svg" width="330" alt="Profile summary"/>
+  <img src="./assets/cards/weekday.svg" width="418" alt="Active days"/>
+  <img src="./assets/cards/profile.svg" width="418" alt="Profile summary"/>
 </p>
 
 <p align="center">
-<img src="./assets/lang-mix.svg" width="100%" alt="Commits per language by month"/>
+<img src="./assets/lang-mix.svg" width="840" alt="Commits per language by month"/>
 </p>
 
 <p align="center">
-  <img src="./assets/cards/lang-repo.svg" width="330" alt="Languages by repo"/>
-  <img src="./assets/cards/lang-commit.svg" width="330" alt="Languages by commit"/>
+  <img src="./assets/cards/lang-repo.svg" width="418" alt="Languages by repo"/>
+  <img src="./assets/cards/lang-commit.svg" width="418" alt="Languages by commit"/>
 </p>
 
 <br/>
