@@ -1,0 +1,35 @@
+name: Stats cards
+
+on:
+  schedule:
+    - cron: "30 */12 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/stats_cards.py
+      - .github/workflows/stats-cards.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate cards
+        run: python scripts/stats_cards.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: hossain-shifat
+          UTC_OFFSET: "6"
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          git add assets/cards assets/lang-mix.svg
+          git diff --staged --quiet || (git commit -m "chore: update stats cards" && git push)

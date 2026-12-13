@@ -90,9 +90,10 @@ const shifat = {
 
 <h2 align="center">📊 GitHub Analytics</h2>
 
+<!-- Cards are 330px wide: one per line on phones, two per line on tablets and desktop. Graphs are always full width. -->
 <p align="center">
-  <img src="https://github-readme-stats-xi-seven-23.vercel.app/api?username=hossain-shifat&count_private=true&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" width="390" alt="GitHub Stats"/>
-  <img src="https://streak-stats.demolab.com/?user=hossain-shifat&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" width="390" alt="GitHub Streak"/>
+  <img src="./assets/cards/overview.svg" width="330" alt="GitHub overview"/>
+  <img src="./assets/cards/streak.svg" width="330" alt="Contribution streak"/>
 </p>
 
 <p align="center">
@@ -100,10 +101,22 @@ const shifat = {
 </p>
 
 <p align="center">
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Repos Per Language"/>
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hossain-shifat&theme=tokyonight" width="340" alt="Most Commit Language"/>
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hossain-shifat&theme=tokyonight&utcOffset=6" width="340" alt="Productive Time"/>
-  <img src="http://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hossain-shifat&theme=tokyonight" width="340" alt="Profile Details"/>
+  <img src="./assets/cards/languages.svg" width="330" alt="Top languages by code size"/>
+  <img src="./assets/cards/time.svg" width="330" alt="Productive time"/>
+</p>
+
+<p align="center">
+  <img src="./assets/cards/weekday.svg" width="330" alt="Active days"/>
+  <img src="./assets/cards/profile.svg" width="330" alt="Profile summary"/>
+</p>
+
+<p align="center">
+<img src="./assets/lang-mix.svg" width="100%" alt="Commits per language by month"/>
+</p>
+
+<p align="center">
+  <img src="./assets/cards/lang-repo.svg" width="330" alt="Languages by repo"/>
+  <img src="./assets/cards/lang-commit.svg" width="330" alt="Languages by commit"/>
 </p>
 
 <br/>
